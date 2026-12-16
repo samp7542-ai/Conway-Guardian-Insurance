@@ -520,7 +520,7 @@
 
   /* Footer */
   footer { background: #081a33; color: #94a3b8; padding: 64px 0 28px; font-size: 14.5px; }
-  footer .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 30px; margin-bottom: 44px; }
+  footer .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 36px; margin-bottom: 44px; }
   @media (max-width: 860px) { footer .cols { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 480px) { footer .cols { grid-template-columns: 1fr; } }
   footer .logo { color: #fff; margin-bottom: 14px; }
@@ -861,20 +861,6 @@
                   <div class="field" id="zip-f"><label for="zip">ZIP code</label><input id="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="e.g. 29201" /><div class="err-msg">Enter a 5-digit ZIP.</div></div>
                   <div></div>
                 </div>
-                <div class="q" data-q="renewal" data-req="1">
-                  <div class="q-label" id="renewal-lbl" tabindex="-1">When does your current policy renew?</div>
-                  <p style="color:var(--muted);font-size:14px;margin:-6px 0 12px">A best guess is fine — we'll have your options ready before then.</p>
-                  <div class="chips" role="radiogroup" aria-labelledby="renewal-lbl">
-                    <label class="chip"><input type="radio" name="renewal" value="Within 30 days" />Within 30 days</label>
-                    <label class="chip"><input type="radio" name="renewal" value="1–3 months" />1–3 months</label>
-                    <label class="chip"><input type="radio" name="renewal" value="3–6 months" />3–6 months</label>
-                    <label class="chip"><input type="radio" name="renewal" value="6–12 months" />6–12 months</label>
-                    <label class="chip"><input type="radio" name="renewal" value="Not insured right now" />Not insured right now</label>
-                    <label class="chip"><input type="radio" name="renewal" value="Not sure" />Not sure</label>
-                  </div>
-                  <div class="field" style="margin-top:14px;max-width:260px"><label for="renewDate">Exact renewal date <span class="opt">(optional)</span></label><input id="renewDate" type="date" /></div>
-                  <div class="err-msg">Please pick one.</div>
-                </div>
                 <div class="q" data-q="contactPref" data-req="1">
                   <div class="q-label" id="contactPref-lbl" tabindex="-1">How should we reach you?</div>
                   <div class="chips" role="radiogroup" aria-labelledby="contactPref-lbl">
@@ -893,12 +879,11 @@
                     <label class="chip"><input type="radio" name="bestTime" value="Anytime" />Anytime</label>
                   </div>
                 </div>
-                <div class="field"><label for="notes">Anything else we should know? <span class="opt">(optional)</span></label><textarea id="notes" rows="3" placeholder="e.g. current carrier, renewal date, questions you have…"></textarea></div>
               </section>
 
               <section class="wstep" data-key="contact" data-name="Contact info">
-                <h2>First, how can we reach you?</h2>
-                <p class="sub">If you get interrupted, your agent can still reach out to help you finish your quote.</p>
+                <h2>Where should we send your quote?</h2>
+                <p class="sub">Your agent will reach out with your options — usually within one business day.</p>
                 <div class="step-err">Please fix the highlighted fields.</div>
                 <div class="g2">
                   <div class="field" id="first-f"><label for="first">First name</label><input id="first" autocomplete="given-name" /><div class="err-msg">Required.</div></div>
@@ -908,7 +893,8 @@
                   <div class="field" id="phone-f"><label for="phone">Phone</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(555) 555-5555" /><div class="err-msg">Enter a 10-digit phone number.</div></div>
                   <div class="field" id="email-f"><label for="email">Email</label><input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" /><div class="err-msg">Enter a valid email.</div></div>
                 </div>
-                <label class="consent" id="consent-f"><input type="checkbox" id="consent" /><span>By checking this box, I agree that <b>Conway Guardian Insurance Group</b> may contact me about my quote by phone, text message or email at the number and address I provided, including by automated means. Consent is not a condition of purchase. Message and data rates may apply. Reply STOP to opt out. If I don't finish the form, the agency may still contact me to help.</span></label>
+                <div class="field"><label for="notes">Anything else we should know? <span class="opt">(optional)</span></label><textarea id="notes" rows="3" placeholder="e.g. current carrier, renewal date, questions you have…"></textarea></div>
+                <label class="consent" id="consent-f"><input type="checkbox" id="consent" /><span>By checking this box, I agree that <b>Conway Guardian Insurance Group</b> may contact me about my quote by phone, text message or email at the number and address I provided, including by automated means. Consent is not a condition of purchase. Message and data rates may apply. Reply STOP to opt out.</span></label>
               </section>
 
               <section class="wstep" data-key="review" data-name="Review">
@@ -941,8 +927,7 @@
       <div class="policy">
         <p><b>Last updated:</b> November 2026</p>
         <h2>Information we collect</h2><p>When you request a quote, send us a message, refer someone or submit a partner referral, we collect the information you provide. Depending on the coverage, this can include your name, phone number, email address, mailing address and ZIP code; vehicle details such as year, make, model, VIN and lender or leasing company; driver information such as number of drivers, age range and driving history; property details; business details such as industry, number of employees and annual revenue; your current insurance company and renewal timing; and any notes you choose to add.</p>
-        <p>If you enter your contact information in our quote form and agree to be contacted, we receive that contact information right away — even if you don't finish the form — so we can follow up and help you complete your quote.</p>
-        <h2>How we use it</h2><ul><li>To prepare and send insurance quotes you request</li><li>To contact you about your request, including an unfinished quote, by phone, text or email as you've agreed</li><li>To share with insurance carriers as needed to obtain quotes for you</li><li>To understand which pages and ads bring people to our site, if analytics tools are turned on</li></ul>
+        <h2>How we use it</h2><ul><li>To prepare and send insurance quotes you request</li><li>To contact you about your request by phone, text or email, as you've agreed</li><li>To share with insurance carriers as needed to obtain quotes for you</li><li>To understand which pages and ads bring people to our site, if analytics tools are turned on</li></ul>
         <h2>Service providers</h2><p>Form submissions are delivered to our agency email by a third-party form service (FormSubmit). Our website is hosted by GitHub Pages, and fonts are loaded from Google Fonts, which may receive your IP address. If we turn on website analytics, live chat or advertising measurement (such as Google Analytics, Tawk.to or the Meta pixel), those providers may collect information about your visit under their own privacy policies.</p>
         <h2>What we don't do</h2><p>We do not sell your personal information. We do not ask for Social Security numbers or financial account numbers through this website.</p>
         <h2>Your choices</h2><p>You can opt out of text messages at any time by replying STOP, and ask us to update or delete your information by contacting us.</p>
@@ -961,7 +946,6 @@
       </div>
       <div><h5>Coverage</h5><ul id="footCov"></ul></div>
       <div><h5>Agency</h5><ul><li><a href="#about">About us</a></li><li><a href="#contact">Contact</a></li><li><a href="#quote">Get a quote</a></li><li><a href="#privacy">Privacy policy</a></li></ul></div>
-      <div><h5>Popular</h5><ul><li><a href="sr22-insurance-sc/">SR-22 insurance in SC</a></li><li><a href="cheap-car-insurance-sc/">Affordable car insurance</a></li><li><a href="landlord-insurance-sc/">Landlord insurance in SC</a></li><li><a data-review-link hidden href="#" target="_blank" rel="noopener">★ Leave us a review</a></li></ul></div>
       <div><h5>Reach us</h5><ul><li><a href="#" class="js-tel"><span class="js-phone">803-768-0594</span></a></li><li class="js-email">conway@guardianinsagency.com</li><li class="js-hours">Mon–Fri 9am–6pm ET</li></ul></div>
     </div>
     <div class="legal">
@@ -1362,6 +1346,7 @@
       });
     }
     if (e.target.name === "auto_vehicles") renderVehicles();
+    if (e.target.name && $('[data-if="' + e.target.name + '"]') && $('.view.on[data-view="quote"]')) showStep(true);
     const m = e.target.name && e.target.name.match(/^auto_v(\d+)_own$/);
     if (m) $("#auto_v" + m[1] + "_lender").classList.toggle("show", e.target.value !== "Paid Off");
   });
@@ -1483,12 +1468,11 @@
   const stepEl = (key) => $('.wstep[data-key="' + key + '"]', form);
   const selected = () => $$('input[name="cov"]:checked', form).map(i => i.value);
 
-  // Contact info comes right after the coverage choice, so an unfinished quote still reaches the agent.
-  function buildSeq() { seq = ["coverage", "contact", ...selected(), "about", "review"]; }
+  function buildSeq() { seq = ["coverage", ...selected(), "about", "contact", "review"]; }
 
   function enterQuote() {
     if (!$("#quoteDone").hidden) { // start fresh after a finished request
-      form.reset(); cur = 0; sub = 0; partialSent = false; updateBundle(); $("#vehicleBlocks").innerHTML = "";
+      form.reset(); cur = 0; sub = 0; updateBundle(); $("#vehicleBlocks").innerHTML = "";
       $$(".bad", form).forEach(x => x.classList.remove("bad"));
       $$(".step-err", form).forEach(x => x.classList.remove("show"));
       const sb = $("#sendBtn"); sb.disabled = false; sb.textContent = "Send my quote request →";
@@ -1509,20 +1493,25 @@
   }
 
   // Each step is split into screens that show one question at a time.
+  // ONE_PER_SCREEN = true shows one question per screen; false shows each step's questions together.
+  const ONE_PER_SCREEN = false;
   function unitsOf(key) {
+    const u = screensOf(key);
+    return ONE_PER_SCREEN ? u : [u.flat()];
+  }
+  function screensOf(key) {
     const s = stepEl(key);
     if (key === "coverage" || key === "review") return [[]];
     if (key === "about") return [
       [$("#street-f"), $("#city-f").closest(".g2"), $("#zip-f").closest(".g2")],
-      [$('[data-q="renewal"]', s)],
       [$('[data-q="contactPref"]', s)],
       [$('[data-q="bestTime"]', s)],
-      [$("#notes").closest(".field")],
     ];
     if (key === "contact") return [
       [$("#first-f").closest(".g2")],
       [$("#phone-f")],
-      [$("#email-f"), $("#consent-f")],
+      [$("#email-f")],
+      [$("#notes").closest(".field"), $("#consent-f")],
     ];
     const units = []; let header = null;
     $$(".q[data-q], .q[data-addr], .q-group, .vblock", s).forEach(el => {
@@ -1551,7 +1540,7 @@
     $$(".wstep", form).forEach(w => w.classList.toggle("on", w.dataset.key === key));
     const show = new Set(units[sub]);
     rootsOf(key).forEach(el => el.classList.toggle("u-off", !show.has(el)));
-    s.classList.toggle("solo", key !== "coverage" && key !== "review");
+    s.classList.toggle("solo", ONE_PER_SCREEN && key !== "coverage" && key !== "review");
     s.classList.toggle("later", sub > 0);
     $(".step-err", s) && $(".step-err", s).classList.remove("show");
 
@@ -1560,15 +1549,20 @@
     const total = counts.reduce((a, b) => a + b, 0);
     const pos = counts.slice(0, cur).reduce((a, b) => a + b, 0) + sub + 1;
     $("#wizName").textContent = s.dataset.name;
-    $("#wizCount").textContent = key === "coverage" ? "Getting started" : key === "review" ? "Review" : "Question " + pos + " of " + total;
-    $("#wizBar").style.width = (key === "coverage" ? 4 : key === "review" ? 100 : Math.round((pos / (total + 1)) * 100)) + "%";
+    if (ONE_PER_SCREEN) {
+      $("#wizCount").textContent = key === "coverage" ? "Getting started" : key === "review" ? "Review" : "Question " + pos + " of " + total;
+      $("#wizBar").style.width = (key === "coverage" ? 4 : key === "review" ? 100 : Math.round((pos / (total + 1)) * 100)) + "%";
+    } else {
+      $("#wizCount").textContent = "Step " + (cur + 1) + " of " + seq.length;
+      $("#wizBar").style.width = Math.round(((cur + 1) / seq.length) * 100) + "%";
+    }
     $("#wizReturn").classList.toggle("show", editing && key !== "review");
     if (key === "about" && sub === 0) prefillAddress();
     $("#wizBack").style.visibility = cur === 0 && sub === 0 ? "hidden" : "visible";
     const last = key === "review";
     const lastScreen = sub === units.length - 1 && seq[cur + 1] === "review";
     $("#wizNext").style.display = last ? "none" : "";
-    $("#wizNext").textContent = lastScreen ? "Review →" : "Next →";
+    $("#wizNext").textContent = lastScreen ? "Review →" : (ONE_PER_SCREEN ? "Next →" : "Continue →");
     if (last) buildReview();
     if (keepFocus) return;
     // Move focus to the new question so keyboard and screen-reader users land on it.
@@ -1634,26 +1628,6 @@
     return ok;
   }
 
-  // As soon as we have contact info + consent, send the agent a short "quote started" lead.
-  let partialSent = false;
-  function sendPartial() {
-    if (partialSent || $("#cg_hp_field").value) return;
-    const url = endpointFor(QUOTE_FORM_ID);
-    partialSent = true;
-    window.cgTrack && window.cgTrack("quote_started", { coverage: selected().join(",") });
-    if (!url) return;
-    const name = $("#first").value.trim() + " " + $("#last").value.trim();
-    const cov = selected().map(k => COVERAGE[k].short).join(" + ");
-    window.cgSend({
-      badge: "QUOTE STARTED", source: "Quote form (not finished yet)",
-      subject: "Quote started (not finished yet): " + cov + " — " + name,
-      name, phone: $("#phone").value.trim(), email: $("#email").value.trim(),
-      tags: selected().map(k => COVERAGE[k].short),
-      sections: [{ title: "Status", rows: [["What happened", "Started a quote and gave contact info. If they finish, the full request arrives in a separate email."], ["Coverage", cov]] }],
-      footer: "Consent: agreed to calls, texts & email · Sent from conwayguardianins.com",
-    }).catch(() => {});
-  }
-
   let editing = false; // true after "Edit" on the review page
   // Each screen gets a browser-history entry, so the phone's Back gesture goes to the previous question.
   function saveHistory(replace, depth) {
@@ -1679,7 +1653,6 @@
   function next() {
     const key = seq[cur], units = unitsOf(key);
     if (!validateStep(key, key === "coverage" ? null : units[sub])) return;
-    if (key === "contact" && sub === units.length - 1) sendPartial();
     if (sub < units.length - 1) sub++;
     else if (editing) goReview();
     else { cur++; sub = 0; }
@@ -1768,7 +1741,6 @@
     sections.push({ key: "about", title: "Location & preferences", rows: [
       ["Address", [$("#street").value.trim(), $("#city").value.trim()].filter(Boolean).join(", ") || "—"],
       ["State / ZIP", "SC " + $("#zip").value.trim()],
-      ["Current policy renews", [answerOf("renewal"), fmtDate($("#renewDate").value)].filter(Boolean).join(" — ") || "—"],
       ["Contact by", answerOf("contactPref") || "—"],
       ["Best time", answerOf("bestTime") || "Any"],
     ].concat($("#notes").value.trim() ? [["Notes", $("#notes").value.trim()]] : []) });
@@ -1816,14 +1788,13 @@
 
     const quoteURL = endpointFor(QUOTE_FORM_ID);
     if (quoteURL) {
-      const renew = answerOf("renewal");
       const prefers = [answerOf("contactPref"), answerOf("bestTime")].filter(Boolean).join(" · ");
       const lead = {
         badge: "NEW QUOTE REQUEST", source: "Quote form", subject,
         name, phone: $("#phone").value.trim(), email: $("#email").value.trim(),
         location: [$("#city").value.trim(), "SC " + $("#zip").value.trim()].filter(Boolean).join(", "),
         prefers: prefers || "—",
-        tags: selected().map(k => COVERAGE[k].short).concat(renew ? [{ text: "Renews: " + [renew, fmtDate($("#renewDate").value)].filter(Boolean).join(" · "), warm: true }] : []),
+        tags: selected().map(k => COVERAGE[k].short),
         sections: sections.filter(s => s.key !== "coverage"),
         footer: "Consent: agreed to calls, texts & email · Sent from conwayguardianins.com",
       };

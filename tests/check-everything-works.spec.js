@@ -161,7 +161,7 @@ async function runQuote(page, keys) {
 async function runQuoteFromHere(page, keys) {
   for (const k of keys) await page.locator(`label.cov-opt:has(input[value="${k}"])`).click();
   const next = page.locator("#wizNext");
-  for (let guard = 0; guard < 150; guard++) { // one question per screen, so many screens
+  for (let guard = 0; guard < 150; guard++) {
     if (await page.locator("#sendBtn").isVisible()) break;
     await fillVisibleStep(page);
     const before = await page.locator("#wizName").innerText();
@@ -309,19 +309,6 @@ test("Home quick picker: only one choice at a time, and it carries over to the q
   await expect(page.locator('#covGrid input[value="auto"]')).not.toBeChecked();
 });
 
-test("Quote form shows one question per screen", async ({ page }) => {
-  await open(page, "quote");
-  await page.locator('label.cov-opt:has(input[value="auto"])').click();
-  await page.locator("#wizNext").click();
-  const visibleQuestions = () => page.locator("#quoteForm .wstep.on").evaluate((s) =>
-    [...s.querySelectorAll(".q[data-q], .vblock, .field, .g2")].filter((el) => el.offsetParent !== null && el.offsetHeight > 0 && !el.parentElement.closest(".vblock, .q, .g2")).length);
-  for (let i = 0; i < 8; i++) {
-    expect(await visibleQuestions(), `Screen ${i + 1} should show exactly one question`).toBe(1);
-    await expect(page.locator("#wizCount")).toHaveText(/^Question \d+ of \d+$/);
-    await fillVisibleStep(page);
-    await page.locator("#wizNext").click();
-  }
-});
 
 for (const k of COVERAGE_KEYS) {
   test(`"Get a ${k} quote" button pre-selects ${k} in the quote form`, async ({ page }) => {
@@ -367,36 +354,19 @@ test("Quote form blocks Continue until required questions are answered", async (
   await expect(page.locator('.wstep[data-key="coverage"] .step-err')).toBeVisible();
   await page.locator('label.cov-opt:has(input[value="renters"])').click();
   await page.locator("#wizNext").click();
-  await expect(page.locator("#wizName")).toHaveText(/Contact/); // contact info comes first
+  await expect(page.locator("#wizName")).toHaveText(/Renters/);
   await page.locator("#wizNext").click(); // nothing answered yet
   await expect(page.locator("#quoteForm .wstep.on .step-err")).toBeVisible();
-  await expect(page.locator("#wizName")).toHaveText(/Contact/);
+  await expect(page.locator("#wizName")).toHaveText(/Renters/);
 });
 
-test("Quote form emails a 'quote started' lead as soon as contact info is given", async ({ page }) => {
-  const sent = [];
-  await page.route(/(formsubmit\.co|api\.emailjs\.com)/, async (route) => {
-    const b = JSON.parse(route.request().postData() || "{}");
-    sent.push(b.template_params ? Object.assign({ _subject: b.template_params.subject }, b.template_params) : b);
-    await route.fulfill({ status: 200, contentType: "application/json", body: '{"success":"true"}' });
-  });
-  await open(page, "quote");
-  await page.locator('label.cov-opt:has(input[value="auto"])').click();
-  await page.locator("#wizNext").click();
-  for (let i = 0; i < 3; i++) { await fillVisibleStep(page); await page.locator("#wizNext").click(); }
-  await expect(page.locator("#wizName")).toHaveText(/Auto/);
-  await expect.poll(() => sent.length).toBe(1);
-  expect(sent[0]._subject).toMatch(/^Quote started \(not finished yet\): Auto — Testy McTester$/);
-  expect(sent[0].phone).toBeTruthy();
-  expect(sent[0].badge).toBe("QUOTE STARTED");
-});
 
 test("Links from landing pages pre-select the coverage (#quote-auto)", async ({ page }) => {
   await page.goto("about:blank");
   await page.goto("/index.html#quote-landlord");
   await expect(page.locator('.view.on[data-view="quote"]')).toBeVisible();
   await expect(page.locator('#covGrid input[value="landlord"]')).toBeChecked();
-  await expect(page.locator(".wstep.on")).toHaveAttribute("data-key", "contact");
+  await expect(page.locator(".wstep.on")).toHaveAttribute("data-key", "landlord");
 });
 
 test("Browser Back leaves the thank-you page in one step", async ({ page }) => {
@@ -424,7 +394,7 @@ test("On-screen Back and the browser's Back agree", async ({ page }) => {
   await open(page, "quote");
   await page.locator('label.cov-opt:has(input[value="auto"])').click();
   await page.locator("#wizNext").click();
-  for (let i = 0; i < 5; i++) { await fillVisibleStep(page); await page.locator("#wizNext").click(); }
+  for (let i = 0; i < 2; i++) { await fillVisibleStep(page); await page.locator("#wizNext").click(); }
   const at = await page.locator("#wizCount").innerText();
   await page.locator("#wizBack").click();
   const prev = await page.locator("#wizCount").innerText();
@@ -465,19 +435,6 @@ test("Homeowners: closing date is only asked when buying", async ({ page }) => {
   }
 });
 
-const LANDING = ["sr22-insurance-sc", "cheap-car-insurance-sc", "landlord-insurance-sc"];
-for (const slug of LANDING) {
-  test(`Landing page /${slug}/ loads with its links working`, async ({ page, request }) => {
-    await page.goto(`/${slug}/`);
-    await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://conwayguardianins.com/${slug}/`);
-    const hrefs = await page.locator("a[href^='/']").evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute("href").split("#")[0]))]);
-    for (const h of hrefs) {
-      const res = await request.get(h === "/" ? "/index.html" : h + (h.endsWith("/") ? "index.html" : ""));
-      expect(res.status(), `Link ${h} on /${slug}/`).toBeLessThan(400);
-    }
-  });
-}
 
 
 test("Quote form Back button and review-page Edit buttons work", async ({ page }) => {
@@ -499,7 +456,7 @@ test("Quote form Back button and review-page Edit buttons work", async ({ page }
     for (let j = 0; j < 60 && !(await page.locator("#sendBtn").isVisible()); j++) await page.locator("#wizNext").click();
   }
   await page.locator("#wizBack").click();
-  await expect(page.locator('.wstep.on[data-key="about"]')).toBeVisible();
+  await expect(page.locator('.wstep.on[data-key="contact"]')).toBeVisible();
 });
 
 /* ------------------------------------------------------------------ */
