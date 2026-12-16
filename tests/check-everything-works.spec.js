@@ -447,7 +447,25 @@ test("If the branded email service is down, leads still go out through the backu
   expect(backup.some((b) => /^New quote request: Renters/.test(b._subject))).toBe(true);
 });
 
-const LANDING = ["sr22-insurance-sc", "cheap-car-insurance-sc", "landlord-insurance-sc", "es", "refer", "partners"];
+test("Homeowners: closing date is only asked when buying", async ({ page }) => {
+  test.setTimeout(180_000);
+  for (const [status, expectClosing] of [["I own the home", false], ["I'm buying", true]]) {
+    await open(page, "quote");
+    await page.locator('label.cov-opt:has(input[value="homeowners"])').click();
+    await page.locator("#wizNext").click();
+    let sawClosing = false;
+    for (let i = 0; i < 40 && !(await page.locator("#sendBtn").isVisible()); i++) {
+      const st = page.locator(`.wstep.on input[name="homeowners_status"][value="${status}"]`);
+      if (await st.isVisible().catch(() => false)) await st.locator("xpath=..").click();
+      if (await page.locator('.wstep.on [data-q="homeowners_closing"]').isVisible()) sawClosing = true;
+      await fillVisibleStep(page);
+      await page.locator("#wizNext").click();
+    }
+    expect(sawClosing, `closing date shown for "${status}"`).toBe(expectClosing);
+  }
+});
+
+const LANDING = ["sr22-insurance-sc", "cheap-car-insurance-sc", "landlord-insurance-sc"];
 for (const slug of LANDING) {
   test(`Landing page /${slug}/ loads with its links working`, async ({ page, request }) => {
     await page.goto(`/${slug}/`);
@@ -461,27 +479,6 @@ for (const slug of LANDING) {
   });
 }
 
-for (const slug of ["es", "refer", "partners"]) {
-  test(`Form on /${slug}/ shows errors when empty and sends when filled in`, async ({ page }) => {
-    await page.goto(`/${slug}/`);
-    const form = page.locator("form[data-lead]");
-    await form.locator('button[type="submit"]').click();
-    await expect(form.locator(".field.bad").first()).toBeVisible();
-    for (const f of await form.locator(".field").all()) {
-      const inp = f.locator("input, select, textarea").first();
-      if (!(await inp.evaluate((el) => el.required))) continue;
-      const tag = await inp.evaluate((el) => el.tagName);
-      const type = await inp.getAttribute("type");
-      if (tag === "SELECT") await inp.selectOption({ index: 1 });
-      else if (type === "tel") await inp.fill("8035550123");
-      else if (type === "email") await inp.fill("test@example.com");
-      else await inp.fill("Test Person");
-    }
-    await form.locator('.check input[type="checkbox"]').check();
-    await form.locator('button[type="submit"]').click();
-    await expect(page.locator(".done")).toBeVisible();
-  });
-}
 
 test("Quote form Back button and review-page Edit buttons work", async ({ page }) => {
   test.setTimeout(240_000);

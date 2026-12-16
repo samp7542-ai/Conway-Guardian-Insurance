@@ -17,9 +17,6 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary" />
-<link rel="alternate" hreflang="en" href="https://conwayguardianins.com/" />
-<link rel="alternate" hreflang="es" href="https://conwayguardianins.com/es/" />
-<link rel="alternate" hreflang="x-default" href="https://conwayguardianins.com/" />
 <script src="assets/site.js"></script>
 <script src="assets/lead-mail.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"InsuranceAgency","@id":"https://conwayguardianins.com/#agency","name":"Conway Guardian Insurance Group","url":"https://conwayguardianins.com/","logo":"https://conwayguardianins.com/assets/logo-512.png","image":"https://conwayguardianins.com/assets/logo-512.png","telephone":"+1-803-768-0594","email":"conway@guardianinsagency.com","areaServed":{"@type":"State","name":"South Carolina"},"knowsLanguage":["en"],"description":"Independent insurance agency serving South Carolina. Auto, homeowners, renters, landlord and business insurance from multiple carriers."}</script>
@@ -963,7 +960,7 @@
         <p style="max-width:300px">Independent insurance agency proudly serving individuals, families, property owners and businesses in South Carolina.</p>
       </div>
       <div><h5>Coverage</h5><ul id="footCov"></ul></div>
-      <div><h5>Agency</h5><ul><li><a href="#about">About us</a></li><li><a href="#contact">Contact</a></li><li><a href="#quote">Get a quote</a></li><li><a href="refer/">Refer a friend</a></li><li><a href="partners/">Realtors &amp; dealers</a></li><li><a href="es/" hreflang="es" lang="es">Español</a></li><li><a href="#privacy">Privacy policy</a></li></ul></div>
+      <div><h5>Agency</h5><ul><li><a href="#about">About us</a></li><li><a href="#contact">Contact</a></li><li><a href="#quote">Get a quote</a></li><li><a href="#privacy">Privacy policy</a></li></ul></div>
       <div><h5>Popular</h5><ul><li><a href="sr22-insurance-sc/">SR-22 insurance in SC</a></li><li><a href="cheap-car-insurance-sc/">Affordable car insurance</a></li><li><a href="landlord-insurance-sc/">Landlord insurance in SC</a></li><li><a data-review-link hidden href="#" target="_blank" rel="noopener">★ Leave us a review</a></li></ul></div>
       <div><h5>Reach us</h5><ul><li><a href="#" class="js-tel"><span class="js-phone">803-768-0594</span></a></li><li class="js-email">conway@guardianinsagency.com</li><li class="js-hours">Mon–Fri 9am–6pm ET</li></ul></div>
     </div>
@@ -1136,13 +1133,12 @@
         { id: "zip", short: "ZIP", label: "Property ZIP code", zip: true, half: true },
         { h: "The property" },
         { id: "status", short: "Status", label: "Which describes you?", opts: ["I own the home", "I'm buying"] },
-        { id: "closing", short: "Closing date", label: "Closing date (if buying)", date: true, optional: true },
+        { id: "closing", short: "Closing date", label: "Closing date", date: true, optional: true, showIf: ["status", "I'm buying"] },
         { id: "type", short: "Home type", label: "Type of home", opts: ["Single-family", "Condo", "Townhouse", "Mobile / manufactured"] },
         { id: "occupancy", short: "Occupancy", label: "How is the home used?", opts: ["Primary residence", "Second / vacation home"] },
         { h: "Construction" },
         { id: "built", short: "Year built", label: "About when was it built?", opts: ["Before 1960", "1960–1989", "1990–2009", "2010 or newer", "Not sure"] },
         { id: "sqft", short: "Square feet", label: "Approximate square footage", opts: ["Under 1,500", "1,500–2,500", "2,500–4,000", "4,000+", "Not sure"] },
-        { id: "construction", short: "Construction", label: "Exterior construction", opts: ["Wood / frame", "Brick / masonry", "Stucco", "Siding", "Not sure"] },
         { id: "roof", short: "Roof age", label: "How old is the roof?", opts: ["Under 5 years", "5–10 years", "10–20 years", "20+ years", "Not sure"] },
         { h: "Property details" },
         { id: "safety", short: "Safety features", label: "Safety features", multi: true, optional: true, opts: ["Monitored alarm", "Smoke / fire alarms", "Sprinklers", "Deadbolts", "Water leak sensors", "Gated community"] },
@@ -1161,13 +1157,11 @@
         { id: "state", short: "State", label: "State", fixed: "South Carolina (SC)", half: true },
         { id: "zip", short: "ZIP", label: "ZIP code", zip: true, half: true },
         { h: "Your place" },
-        { id: "residence", short: "Residence", label: "What do you rent?", opts: ["Apartment", "House", "Condo / townhouse", "Room in a home"] },
+        { id: "residence", short: "Residence", label: "What do you rent?", opts: ["Apartment", "House", "Condo / townhouse"] },
         { id: "household", short: "Who lives there", label: "Who lives with you?", opts: ["Just me", "Spouse / partner", "Family", "Roommates"] },
         { id: "start", short: "Coverage start", label: "When do you need coverage to start?", opts: ["As soon as possible", "Within 30 days", "Later — I'm moving"] },
-        { id: "required", short: "Landlord requires proof", label: "Does your landlord require proof of insurance?", opts: ["Yes", "No", "Not sure"] },
         { h: "Your belongings" },
         { id: "belongings", short: "Belongings value", label: "Roughly what are your belongings worth?", opts: ["Under $15k", "$15k–$30k", "$30k–$50k", "$50k+", "Not sure"] },
-        { id: "valuables", short: "High-value items", label: "Any high-value items?", multi: true, optional: true, opts: ["Jewelry", "Electronics / cameras", "Bikes / e-bikes", "Musical instruments", "Collectibles / art"] },
         { id: "pets", short: "Pets", label: "Any pets?", multi: true, opts: ["No pets", "Dog", "Cat", "Other"] },
       ],
     },
@@ -1214,7 +1208,6 @@
         { h: "Coverage" },
         { id: "coi", short: "Needs a COI", label: "Do you need a certificate of insurance for a client or contract?", opts: ["Yes", "No", "Not yet"] },
         { id: "insured", short: "Currently insured", label: "Currently insured?", opts: ["Yes", "No", "Some coverage"] },
-        { id: "needs", short: "Coverage interests", label: "Any coverage you already know you want?", multi: true, optional: true, opts: ["General liability", "Business owner's policy (BOP)", "Workers' comp", "Commercial auto", "Commercial property", "Professional liability (E&O)", "Not sure — advise me"] },
       ],
     },
   };
@@ -1224,7 +1217,6 @@
   Object.keys(CARD_TITLE).forEach(k => COVERAGE[k].cardTitle = CARD_TITLE[k]);
   Object.keys(Q).forEach(k => { COVERAGE[k].questions = Q[k].questions; COVERAGE[k].intro = Q[k].intro; COVERAGE[k].stepTitle = Q[k].title; });
   const KEYS = Object.keys(COVERAGE);
-  const STATES = ["AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY"];
 
   /* ================================================================
      HELPERS
@@ -1305,7 +1297,8 @@
       : '<div class="q-label" id="' + name + '-lbl" tabindex="-1">' + labelInner + "</div>";
     if (!isText) inner = inner.replace('<div class="chips">', '<div class="chips" role="' + (q.multi ? "group" : "radiogroup") + '" aria-labelledby="' + name + '-lbl">');
     const errText = q.zip ? "Enter a 5-digit ZIP code." : q.year ? "Enter a 4-digit year, like 2019." : "Please answer this one.";
-    return '<div class="' + cls + '" data-q="' + name + '"' + addr + (q.optional ? "" : ' data-req="1"') + (isText ? ' data-text="1"' : "") + (q.zip ? ' data-zip="1"' : "") + (q.year ? ' data-year="1"' : "") + ">" +
+    const cond = q.showIf ? ' data-if="' + name.split("_")[0] + "_" + q.showIf[0] + '" data-if-val="' + esc(q.showIf[1]) + '"' : "";
+    return '<div class="' + cls + '" data-q="' + name + '"' + addr + cond + (q.optional ? "" : ' data-req="1"') + (isText ? ' data-text="1"' : "") + (q.zip ? ' data-zip="1"' : "") + (q.year ? ' data-year="1"' : "") + ">" +
       label + inner + '<div class="err-msg" role="alert">' + errText + "</div></div>";
   }
   function wrapGrid(items) {
@@ -1348,14 +1341,8 @@
       qHTML(n + "vin", { label: "VIN", text: true, optional: true, placeholder: "17-character vehicle ID number", maxlength: 17, upper: true }) +
       qHTML(n + "own", { label: "Is this vehicle paid off, financed, or leased?", opts: OWN }) +
       '<div class="lender" id="' + n + 'lender">' +
-        '<div class="lender-title">Finance / leasing company <span class="opt">(optional — any state)</span></div>' +
+        '<div class="lender-title">Finance / leasing company <span class="opt">(optional)</span></div>' +
         qHTML(n + "lname", { label: "Company name", text: true, optional: true, placeholder: "e.g. Ally Financial" }) +
-        qHTML(n + "laddr", { label: "Mailing address", text: true, optional: true, placeholder: "PO Box or street" }) +
-        '<div class="qgrid three">' +
-          qHTML(n + "lcity", { label: "City", text: true, optional: true }) +
-          qHTML(n + "lstate", { label: "State", select: STATES, optional: true }) +
-          qHTML(n + "lzip", { label: "ZIP", text: true, optional: true, maxlength: 5, numeric: true }) +
-        "</div>" +
       "</div></div>";
   }
   function renderVehicles() {
@@ -1541,6 +1528,7 @@
     $$(".q[data-q], .q[data-addr], .q-group, .vblock", s).forEach(el => {
       if (el.closest(".vblock") && !el.classList.contains("vblock")) return; // vehicle details stay together
       if (el.classList.contains("q-group")) { header = el; return; }
+      if (el.dataset.if && answerOf(el.dataset.if) !== el.dataset.ifVal) return; // only shown when it applies
       const prev = units[units.length - 1];
       if (el.dataset.addr && prev && prev[prev.length - 1].dataset.addr) { prev.push(el); return; } // an address is one screen
       units.push(header ? [header, el] : [el]);
@@ -1549,7 +1537,7 @@
   }
   function rootsOf(key) {
     const s = stepEl(key);
-    const extra = KEYS.includes(key) ? $$(".q:not([data-q])", s).filter(q => !q.closest(".vblock")) : [];
+    const extra = KEYS.includes(key) ? $$(".q:not([data-q]), .q[data-if]", s).filter(q => !q.closest(".vblock")) : [];
     return [...new Set(unitsOf(key).flat().concat(extra))];
   }
   const unitOf = (key, el) => unitsOf(key).findIndex(u => u.some(r => r === el || r.contains(el)));
@@ -1754,7 +1742,7 @@
       const c = COVERAGE[k];
       sections.push({
         key: k, title: c.title,
-        rows: c.questions.filter(q => !q.h).flatMap(q => {
+        rows: c.questions.filter(q => !q.h && !(q.showIf && answerOf(k + "_" + q.showIf[0]) !== q.showIf[1])).flatMap(q => {
           if (q.fixed) return [[q.short, "SC"]];
           let v = answerOf(k + "_" + q.id, q.multi);
           if (Array.isArray(v)) v = v.join(", ");
@@ -1769,7 +1757,7 @@
             if (g("vin")) rows.push(["Vehicle " + i + " VIN", g("vin").toUpperCase()]);
             rows.push(["Vehicle " + i + " ownership", own || "—"]);
             if (own && own !== "Paid Off") {
-              const lender = [g("lname"), g("laddr"), [g("lcity"), g("lstate")].filter(Boolean).join(", ") + (g("lzip") ? " " + g("lzip") : "")].filter(x => x && x.trim()).join(", ");
+              const lender = g("lname");
               if (lender) rows.push(["Vehicle " + i + " " + (own === "Leased" ? "leasing co." : "lender"), lender]);
             }
           }

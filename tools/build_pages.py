@@ -100,7 +100,7 @@ def chrome_bottom(p):
         nav_l = "Pie de página"
     else:
         foot_l = "Independent insurance agency serving South Carolina"
-        links = [("/", "Home"), ("/#auto", "Auto"), ("/#homeowners", "Homeowners"), ("/#renters", "Renters"), ("/#landlord", "Landlord"), ("/#business", "Business"), ("/sr22-insurance-sc/", "SR-22 insurance"), ("/cheap-car-insurance-sc/", "Affordable car insurance"), ("/landlord-insurance-sc/", "Landlord insurance SC"), ("/refer/", "Refer a friend"), ("/partners/", "Partners"), ("/es/", "Español"), ("/#privacy", "Privacy policy")]
+        links = [("/", "Home"), ("/#auto", "Auto"), ("/#homeowners", "Homeowners"), ("/#renters", "Renters"), ("/#landlord", "Landlord"), ("/#business", "Business"), ("/sr22-insurance-sc/", "SR-22 insurance"), ("/cheap-car-insurance-sc/", "Affordable car insurance"), ("/landlord-insurance-sc/", "Landlord insurance SC"), ("/#privacy", "Privacy policy")]
         review = "★ Leave us a Google review"
         disc = "Coverage is subject to the terms, conditions and exclusions of the policy issued. Coverage, discounts and carrier availability vary. Quotes are not guaranteed, and requesting a quote does not bind coverage."
         nav_l = "Footer"
@@ -270,104 +270,6 @@ PAGES.append(dict(
     + faq_html(ll_faq)
     + band("Own a rental in South Carolina?", "Tell us about the property and we'll compare coverage options.", [("Start my quote", "/#quote-landlord", "btn-navy")]),
 ))
-
-# ---------------- Spanish ----------------
-es_body = (
-    field("nombre", "Nombre completo", ac="name", es=True, data_label="Nombre", primary="name")
-    + '<div class="row two">' + field("telefono", "Teléfono", kind="tel", ac="tel", es=True, data_label="Teléfono", primary="phone")
-    + field("correo", "Correo electrónico", kind="email", required=False, ac="email", es=True, data_label="Correo", primary="email") + "</div>"
-    + field("seguro", "¿Qué seguro necesita?", kind="select", opts=COV_ES, es=True, data_label="Seguro")
-    + field("ciudad", "Ciudad", required=False, ac="address-level2", es=True, data_label="Ciudad", primary="location")
-    + field("mensaje", "Mensaje", kind="textarea", required=False, es=True, data_label="Mensaje", ph="Cuéntenos un poco sobre lo que necesita")
-)
-PAGES.append(dict(
-    slug="es", lang="es", form=True,
-    title="Seguro de auto, casa y negocio en Carolina del Sur | Conway Guardian",
-    desc="Agencia de seguros independiente en Carolina del Sur. Comparamos varias compañías para seguro de auto, casa, inquilino, propiedad de alquiler y negocio. Pida su cotización gratis.",
-    body=hero("Agencia de seguros independiente · Carolina del Sur", "Seguro de auto, casa y negocio en Carolina del Sur",
-              "Comparamos opciones de varias compañías de seguros para encontrar la cobertura que necesita a un precio competitivo. Pida su cotización gratis.",
-              [("Pedir cotización", "#solicitud", "btn-gold"), ("Llamar al " + PHONE, "tel:" + TEL, "btn-ghost")])
-    + '<section><div class="wrap"><h2>Seguros que ofrecemos</h2>'
-    + cards([
-        ("Seguro de auto", "Responsabilidad civil, choque y cobertura completa. También ayudamos con el SR-22."),
-        ("Seguro de casa", "Protección para su vivienda, sus pertenencias y su responsabilidad civil."),
-        ("Seguro de inquilino", "Protección económica para sus cosas si renta una casa o apartamento."),
-        ("Propiedad de alquiler", "Cobertura para casas que usted renta a otras personas."),
-        ("Seguro de negocio", "Responsabilidad general, propiedad comercial, auto comercial y más."),
-        ("Comparamos por usted", "Como agencia independiente, trabajamos con varias compañías, no solo una."),
-    ]) + "</div></section>\n"
-    + '<section><div class="wrap">' + form(
-        "spanish", "Nueva solicitud de cotización (página en español)", "Pida su cotización gratis",
-        "Déjenos sus datos y le contactaremos, normalmente dentro de un día hábil.", es_body,
-        "Acepto que Conway Guardian Insurance Group me contacte sobre mi cotización por teléfono, mensaje de texto o correo electrónico al número y la dirección que proporcioné, incluso por medios automatizados. El consentimiento no es una condición de compra. Pueden aplicarse tarifas de mensajes y datos. Responda STOP para cancelar.",
-        "Enviar solicitud", "¡Gracias! Recibimos su solicitud.", "Le contactaremos pronto. Si necesita ayuda antes, llame al " + PHONE + ".", es=True)
-    + "</div></section>\n",
-))
-
-# ---------------- Referral ----------------
-ref_body = (
-    "<fieldset><legend>Your information</legend>"
-    + '<div class="row two">' + field("your_name", "Your name", ac="name", data_label="Referred by — name")
-    + field("your_phone", "Your phone", kind="tel", ac="tel", data_label="Referred by — phone") + "</div></fieldset>"
-    + "<fieldset><legend>Who are you referring?</legend>"
-    + '<div class="row two">' + field("friend_name", "Their name", data_label="Friend — name", primary="name")
-    + field("friend_phone", "Their phone", kind="tel", data_label="Friend — phone", primary="phone") + "</div>"
-    + field("friend_email", "Their email", kind="email", required=False, data_label="Friend — email", primary="email")
-    + field("coverage", "What do they need?", kind="select", opts=COV_EN, data_label="Coverage needed")
-    + field("notes", "Anything we should know?", kind="textarea", required=False, data_label="Notes") + "</fieldset>"
-)
-PAGES.append(dict(
-    slug="refer", form=True,
-    title="Refer a Friend | Conway Guardian Insurance Group",
-    desc="Know someone who could use a better insurance rate in South Carolina? Refer them to Conway Guardian Insurance Group and we'll take great care of them.",
-    body=hero("Refer a friend", "Know someone paying too much for insurance?",
-              "The best compliment we can get is a referral. Send us a friend, family member or neighbor, and we'll compare carriers for them — with no pressure.",
-              [("Refer someone", "#form", "btn-gold")])
-    + '<section><div class="wrap">' + form(
-        "referral", "New referral from the website", "Send us a referral",
-        "We'll reach out to your friend by phone call or email and let them know you sent them.", ref_body,
-        "My friend knows I'm referring them and is OK with a phone call or email from Conway Guardian Insurance Group.",
-        "Send referral", "Thank you for the referral!", "We'll reach out to them soon. We appreciate you thinking of us.")
-    + "</div></section>\n",
-))
-
-# ---------------- Partners ----------------
-partner_body = (
-    "<fieldset><legend>About you</legend>"
-    + '<div class="row two">' + field("p_name", "Your name", ac="name", data_label="Partner — name")
-    + field("p_company", "Company", ac="organization", data_label="Partner — company") + "</div>"
-    + field("p_type", "You are a…", kind="select", opts=["Realtor / real estate agent", "Mortgage lender / loan officer", "Car dealer", "Property manager", "Other"], data_label="Partner — type")
-    + '<div class="row two">' + field("p_phone", "Your phone", kind="tel", ac="tel", data_label="Partner — phone")
-    + field("p_email", "Your email", kind="email", ac="email", data_label="Partner — email") + "</div></fieldset>"
-    + "<fieldset><legend>Your client</legend>"
-    + '<div class="row two">' + field("c_name", "Client name", data_label="Client — name", primary="name")
-    + field("c_phone", "Client phone", kind="tel", data_label="Client — phone", primary="phone") + "</div>"
-    + field("c_email", "Client email", kind="email", required=False, data_label="Client — email", primary="email")
-    + '<div class="row two">' + field("c_cov", "Coverage needed", kind="select", opts=COV_EN, data_label="Client — coverage")
-    + field("c_date", "Closing / purchase date", kind="date", required=False, data_label="Client — closing or purchase date") + "</div>"
-    + field("c_notes", "Notes", kind="textarea", required=False, data_label="Notes", ph="Property address, vehicle, lender requirements, deadline…") + "</fieldset>"
-)
-PAGES.append(dict(
-    slug="partners", form=True,
-    title="Partner With Us — Realtors, Lenders & Dealers | Conway Guardian Insurance",
-    desc="Realtors, mortgage lenders, car dealers and property managers: send your clients to Conway Guardian Insurance Group for fast homeowners, auto and landlord quotes in South Carolina.",
-    body=hero("For realtors, lenders & dealers", "Fast insurance quotes for your clients",
-              "Closings and car deals shouldn't wait on insurance. Send us your client's details and we'll compare carriers quickly — and, with your client's permission, keep you posted on timing.",
-              [("Send a client", "#form", "btn-gold"), ("Call " + PHONE, "tel:" + TEL, "btn-ghost")])
-    + '<section><div class="wrap"><h2>Why partners send clients to us</h2>'
-    + cards([
-        ("Quick turnaround", "We know closings and purchases run on deadlines and we prioritize them."),
-        ("Multiple carriers", "As an independent agency, we can shop several companies for each client."),
-        ("Proof of insurance", "We help your client get the binder or proof of insurance their lender or dealer needs."),
-    ]) + "</div></section>\n"
-    + '<section><div class="wrap">' + form(
-        "partner", "New partner referral from the website", "Send us a client",
-        "We'll contact your client by phone call or email. With their permission, we'll let you know the status and timing.", partner_body,
-        "My client has agreed to a phone call or email from Conway Guardian Insurance Group about insurance.",
-        "Send client", "Thanks — we've got it!", "We'll reach out to your client soon and keep you posted.")
-    + "</div></section>\n",
-))
-
 
 def build():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
