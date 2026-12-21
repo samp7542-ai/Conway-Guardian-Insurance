@@ -137,7 +137,7 @@ async function fillVisibleStep(page) {
       const type = (await f.getAttribute("type")) || "text";
       const max = Number(await f.getAttribute("maxlength")) || 0;
       let v = "Test answer";
-      if (type === "date") { const d = new Date(Date.now() + 30 * 864e5); v = d.toISOString().slice(0, 10); }
+      if (type === "date") { const d = /dob/.test(id) ? new Date("1985-06-15") : new Date(Date.now() + 30 * 864e5); v = d.toISOString().slice(0, 10); }
       else if (/zip/.test(id) || max === 5) v = "29201";
       else if (/year/.test(id) || max === 4) v = "2019";
       else if (/vin/.test(id) || max === 17) v = "1HGCM82633A004352";
@@ -417,6 +417,19 @@ test("If the branded email service is down, leads still go out through the backu
   expect(backup.some((b) => /^New quote request: Renters/.test(b._subject))).toBe(true);
 });
 
+test("Homeowners: date of birth must be a real adult birth date", async ({ page }) => {
+  await open(page, "quote");
+  await page.locator('label.cov-opt:has(input[value="homeowners"])').click();
+  await page.locator("#wizNext").click();
+  const dob = page.locator("#homeowners_dob");
+  await dob.fill(new Date().toISOString().slice(0, 10)); // today: too young
+  await page.locator("#wizNext").click();
+  await expect(page.locator('[data-q="homeowners_dob"].bad')).toBeVisible();
+  await dob.fill("1985-06-15");
+  await page.locator("#wizNext").click();
+  await expect(page.locator('[data-q="homeowners_dob"].bad')).toHaveCount(0);
+});
+
 test("Homeowners: closing date is only asked when buying", async ({ page }) => {
   test.setTimeout(180_000);
   for (const [status, expectClosing] of [["I own the home", false], ["I'm buying", true]]) {
@@ -428,6 +441,7 @@ test("Homeowners: closing date is only asked when buying", async ({ page }) => {
       const st = page.locator(`.wstep.on input[name="homeowners_status"][value="${status}"]`);
       if (await st.isVisible().catch(() => false)) await st.locator("xpath=..").click();
       if (await page.locator('.wstep.on [data-q="homeowners_closing"]').isVisible()) sawClosing = true;
+      expect(await page.locator('.wstep.on [data-q="homeowners_prevaddr"]').isVisible(), "previous address follows the closing date").toBe(await page.locator('.wstep.on [data-q="homeowners_closing"]').isVisible());
       await fillVisibleStep(page);
       await page.locator("#wizNext").click();
     }

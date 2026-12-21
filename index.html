@@ -1115,9 +1115,15 @@
         { id: "city", short: "City", label: "City", text: true, optional: true, placeholder: "e.g. Columbia", half: true },
         { id: "state", short: "State", label: "State", fixed: "South Carolina (SC)", half: true },
         { id: "zip", short: "ZIP", label: "Property ZIP code", zip: true, half: true },
+        { h: "About you" },
+        { id: "dob", short: "Date of birth", label: "Your date of birth", date: true, dob: true, half: true },
+        { id: "occupation", short: "Occupation", label: "Occupation", text: true, placeholder: "e.g. Nurse, retired", half: true },
+        { id: "gender", short: "Gender", label: "Gender", opts: ["Male", "Female"] },
+        { id: "marital", short: "Marital status", label: "Marital status", opts: ["Single", "Married", "Divorced", "Widowed", "Separated"] },
         { h: "The property" },
         { id: "status", short: "Status", label: "Which describes you?", opts: ["I own the home", "I'm buying"] },
         { id: "closing", short: "Closing date", label: "Closing date", date: true, optional: true, showIf: ["status", "I'm buying"] },
+        { id: "prevaddr", short: "Previous address", label: "Your current / previous address (before this purchase)", text: true, placeholder: "Street, city, state, ZIP", showIf: ["status", "I'm buying"] },
         { id: "type", short: "Home type", label: "Type of home", opts: ["Single-family", "Condo", "Townhouse", "Mobile / manufactured"] },
         { id: "occupancy", short: "Occupancy", label: "How is the home used?", opts: ["Primary residence", "Second / vacation home"] },
         { h: "Construction" },
@@ -1280,9 +1286,9 @@
       ? '<label class="q-label" id="' + name + '-lbl" for="' + name + '" tabindex="-1">' + labelInner + "</label>"
       : '<div class="q-label" id="' + name + '-lbl" tabindex="-1">' + labelInner + "</div>";
     if (!isText) inner = inner.replace('<div class="chips">', '<div class="chips" role="' + (q.multi ? "group" : "radiogroup") + '" aria-labelledby="' + name + '-lbl">');
-    const errText = q.zip ? "Enter a 5-digit ZIP code." : q.year ? "Enter a 4-digit year, like 2019." : "Please answer this one.";
+    const errText = q.zip ? "Enter a 5-digit ZIP code." : q.year ? "Enter a 4-digit year, like 2019." : q.dob ? "Enter your date of birth." : "Please answer this one.";
     const cond = q.showIf ? ' data-if="' + name.split("_")[0] + "_" + q.showIf[0] + '" data-if-val="' + esc(q.showIf[1]) + '"' : "";
-    return '<div class="' + cls + '" data-q="' + name + '"' + addr + cond + (q.optional ? "" : ' data-req="1"') + (isText ? ' data-text="1"' : "") + (q.zip ? ' data-zip="1"' : "") + (q.year ? ' data-year="1"' : "") + ">" +
+    return '<div class="' + cls + '" data-q="' + name + '"' + addr + cond + (q.optional ? "" : ' data-req="1"') + (isText ? ' data-text="1"' : "") + (q.zip ? ' data-zip="1"' : "") + (q.year ? ' data-year="1"' : "") + (q.dob ? ' data-dob="1"' : "") + ">" +
       label + inner + '<div class="err-msg" role="alert">' + errText + "</div></div>";
   }
   function wrapGrid(items) {
@@ -1601,10 +1607,17 @@
     if (key === "coverage") { ok = selected().length > 0; }
     else if (KEYS.includes(key) || key === "about") {
       $$(".q[data-req]", s).filter(inU).forEach(q => {
+        if (q.dataset.if && answerOf(q.dataset.if) !== q.dataset.ifVal) { q.classList.remove("bad"); return; } // doesn't apply
         const name = q.dataset.q;
         const v = q.dataset.text ? $("#" + name).value.trim() : $$('[name="' + name + '"]:checked', s).length;
         const yearBad = q.dataset.year && (!/^(19|20)\d{2}$/.test(v) || +v > new Date().getFullYear() + 1);
-        mark(q, !v || (q.dataset.zip && !/^\d{5}$/.test(v)) || yearBad);
+        let dobBad = false;
+        if (q.dataset.dob && v) { // a real birth date, 16 or older
+          const d = new Date(v + "T00:00:00"), now = new Date();
+          const age = now.getFullYear() - d.getFullYear() - (now < new Date(now.getFullYear(), d.getMonth(), d.getDate()) ? 1 : 0);
+          dobBad = isNaN(d) || d.getFullYear() < 1900 || age < 16;
+        }
+        mark(q, !v || (q.dataset.zip && !/^\d{5}$/.test(v)) || yearBad || dobBad);
       });
       if (key === "about" && inU($("#zip-f"))) {
         mark($("#zip-f"), !/^\d{5}$/.test($("#zip").value.trim()));
